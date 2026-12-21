@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mona Academy</title>
+<meta name="description" content="Birbirine bağlantılı bilgilendirici makaleler: tarih, kişiler, olaylar ve kavramlar. İlk konu: Fransız İhtilali.">
+<script>
+(function () {
+    try {
+        var saved = localStorage.getItem("mona_theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+    }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14307a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mona Academy">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script defer src="js/util.js"></script>
+<script defer src="js/wiki.js"></script>
+<script defer src="js/content/topics.js"></script>
+<script defer src="js/content/ihtilal-ana.js"></script>
+<script defer src="js/content/ihtilal-olaylar.js"></script>
+<script defer src="js/content/ihtilal-kisiler.js"></script>
+<script defer src="js/content/ihtilal-kavramlar.js"></script>
+<script defer src="js/content/ihtilal-belgeler.js"></script>
+<script defer src="js/content/ihtilal-kronoloji.js"></script>
+<script defer src="js/pages.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress" aria-hidden="true"><span></span></div>
+
+<aside class="app-sidebar">
+    <a class="wordmark" href="#/">
+        <img src="icons/icon.svg" alt="" width="38" height="38">
+        <span>Mona<em>Academy</em></span>
+    </a>
+    <form class="side-search" data-search-form role="search">
+        <span data-icon="search"></span>
+        <input type="search" name="q" placeholder="Makalelerde ara" aria-label="Makalelerde ara" autocomplete="off">
+    </form>
+    <nav class="sidebar-nav" aria-label="Ana menü">
+        <a class="nav-btn" data-nav="home" href="#/"><span data-icon="home"></span>Ana Sayfa</a>
+        <a class="nav-btn" data-nav="topics" href="#/konular"><span data-icon="layers"></span>Konular</a>
+        <a class="nav-btn" data-nav="chron" href="#/kronoloji"><span data-icon="clock"></span>Kronoloji</a>
+        <a class="nav-btn" data-nav="index" href="#/dizin"><span data-icon="list"></span>Dizin A–Z</a>
+        <a class="nav-btn" data-nav="library" href="#/kitaplik"><span data-icon="bookmark"></span>Kitaplığım</a>
+        <a class="nav-btn" data-nav="random" href="#/rastgele"><span data-icon="shuffle"></span>Rastgele makale</a>
+    </nav>
+    <div class="sidebar-progress" id="sidebarProgress"></div>
+    <div class="sidebar-foot">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Temayı değiştir"></button>
+        <span>Ansiklopedi · Türkçe</span>
+    </div>
+</aside>
+
+<header class="topbar">
+    <a class="wordmark" href="#/">
+        <img src="icons/icon.svg" alt="" width="30" height="30">
+        <span>Mona<em>Academy</em></span>
+    </a>
+    <div class="topbar-right">
+        <button class="install-btn" type="button" data-install hidden>Yükle</button>
+        <a class="icon-btn" href="#/ara" aria-label="Ara"><span data-icon="search"></span></a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Temayı değiştir"></button>
+    </div>
+</header>
+
+<main class="app-shell">
+    <div class="layout" id="view"></div>
+</main>
+
+<nav class="bottom-nav" aria-label="Alt menü">
+    <a class="bottom-btn" data-nav="home" href="#/"><span data-icon="home"></span><span>Ana Sayfa</span></a>
+    <a class="bottom-btn" data-nav="topics" href="#/konular"><span data-icon="layers"></span><span>Konular</span></a>
+    <a class="bottom-btn" data-nav="chron" href="#/kronoloji"><span data-icon="clock"></span><span>Kronoloji</span></a>
+    <a class="bottom-btn" data-nav="index" href="#/dizin"><span data-icon="list"></span><span>Dizin</span></a>
+    <a class="bottom-btn" data-nav="library" href="#/kitaplik"><span data-icon="bookmark"></span><span>Kitaplık</span></a>
+</nav>
+
+<div class="preview" id="preview" role="tooltip" hidden></div>
+<dialog id="sheet" class="sheet" aria-label="Makale önizlemesi"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
