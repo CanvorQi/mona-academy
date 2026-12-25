@@ -4,7 +4,7 @@
  * Bump CACHE_NAME after changing files so users receive the new version.
  */
 const CACHE_PREFIX = "mona-academy-";
-const CACHE_NAME = CACHE_PREFIX + "v1";
+const CACHE_NAME = CACHE_PREFIX + "v2";
 const APP_SHELL = [
     "./",
     "./index.html",
@@ -19,6 +19,12 @@ const APP_SHELL = [
     "./js/content/ihtilal-kavramlar.js",
     "./js/content/ihtilal-belgeler.js",
     "./js/content/ihtilal-kronoloji.js",
+    "./js/content/rus-ana.js",
+    "./js/content/rus-olaylar.js",
+    "./js/content/rus-kisiler.js",
+    "./js/content/rus-kavramlar.js",
+    "./js/content/rus-belgeler.js",
+    "./js/content/rus-kronoloji.js",
     "./js/pages.js",
     "./js/app.js",
     "./icons/icon.svg",

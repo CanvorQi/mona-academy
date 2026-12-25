@@ -6,10 +6,9 @@
     const W = WIKI;
     const S = W.state;
 
-    const FLAG = `<svg class="flag" viewBox="0 0 90 60" preserveAspectRatio="none" aria-hidden="true">
-        <rect width="30" height="60" fill="#14307a"/>
-        <rect x="30" width="30" height="60" fill="#fff"/>
-        <rect x="60" width="30" height="60" fill="#d0202e"/></svg>`;
+    const FRENCH_FLAG = { colors: ["#14307a", "#fff", "#d0202e"] };
+    const flag = ({ horizontal, colors }) => `<svg class="flag" viewBox="0 0 90 60" preserveAspectRatio="none" aria-hidden="true">
+        ${colors.map((c, i) => horizontal ? `<rect y="${i * 20}" width="90" height="20" fill="${c}"/>` : `<rect x="${i * 30}" width="30" height="60" fill="${c}"/>`).join("")}</svg>`;
 
     const href = (id) => `#/makale/${encodeURIComponent(id)}`;
     const minutes = (a) => Math.max(1, Math.round(W.words(a) / 200));
@@ -43,11 +42,11 @@
     /* ---------- Home ---------- */
     function home() {
         const topics = W.topics();
-        const t = topics[0];
+        const t = topics[U.dayIndex(topics.length)];
         const lead = t && W.get(t.lead);
         const pool = W.all().filter((a) => a.cat !== "genel");
         const daily = pool[U.dayIndex(pool.length)];
-        const facts = t ? t.facts : [];
+        const facts = topics.flatMap((x) => x.facts);
         const start = U.dayIndex(facts.length);
         const todayFacts = facts.length ? [0, 1, 2].map((i) => facts[(start + i * 7) % facts.length]).filter((v, i, arr) => arr.indexOf(v) === i) : [];
         const hist = S.history().map(W.get).filter(Boolean).slice(0, 4);
@@ -58,16 +57,16 @@
 
         return {
             nav: "home", title: "",
-            html: `<section class="hero">${FLAG}<div>
+            html: `<section class="hero">${flag(FRENCH_FLAG)}<div>
                 <p class="eyebrow light">Mona Academy · Ansiklopedi</p>
                 <h1>Bağlantılarla öğren, merakla ilerle</h1>
-                <p>Her makale diğerlerine açılır: bir kişiden bir olaya, bir olaydan bir kavrama. İlk konumuz <b>Fransız İhtilali</b>.</p>
+                <p>Her makale diğerlerine açılır: bir kişiden bir olaya, bir olaydan bir kavrama. ${t ? `Bugünün konusu <b>${esc(t.title)}</b>.` : ""}</p>
                 <div class="row-actions">
                     ${lead ? `<a class="btn" href="${href(lead.id)}">${icon("book")} Okumaya başla</a>` : ""}
                     ${t ? `<a class="btn wh" href="#/konu/${t.id}">${icon("layers")} Konu portalı</a>` : ""}
                     <a class="btn wh" href="#/kronoloji">${icon("clock")} Kronoloji</a>
                 </div></div></section>
-            <form class="big-search" data-search-form role="search">${icon("search")}<input type="search" name="q" placeholder="Bir kişi, olay ya da kavram ara… (ör. Bastille, Robespierre, Terör)" aria-label="Ara" autocomplete="off"><button class="btn navy sm">Ara</button></form>
+            <form class="big-search" data-search-form role="search">${icon("search")}<input type="search" name="q" placeholder="Bir kişi, olay ya da kavram ara… (ör. Bastille, Robespierre, Lenin)" aria-label="Ara" autocomplete="off"><button class="btn navy sm">Ara</button></form>
             <div class="stat-row">
                 <div class="stat"><b>${W.all().length}</b><span>makale</span></div>
                 <div class="stat"><b>${events.length}</b><span>kronoloji kaydı</span></div>
@@ -196,7 +195,7 @@
         const cats = Object.keys(W.CATS).filter((c) => c !== "genel");
         return {
             nav: "topics", title: t.title,
-            html: `<section class="hero small">${FLAG}<div>
+            html: `<section class="hero small">${flag(t.flag || FRENCH_FLAG)}<div>
                     <p class="eyebrow light">Portal · ${esc(t.era || "")}</p><h1>${esc(t.title)}</h1><p>${W.inline(t.desc)}</p>
                     <div class="row-actions">${lead ? `<a class="btn" href="${href(lead.id)}">${icon("book")} Genel bakış</a>` : ""}<a class="btn wh" href="#/kronoloji/${t.id}">${icon("clock")} Kronoloji</a></div>
                 </div></section>
@@ -230,6 +229,7 @@
             nav: "chron", title: "Kronoloji",
             html: `<div class="page-head"><div class="crumbs"><a href="#/">Ana Sayfa</a>${t ? ` › <a href="#/konu/${t.id}">${esc(t.title)}</a>` : ""}</div>
                 <h1>Kronoloji${t ? `: ${esc(t.title)}` : ""}</h1><p>Olaylar tarih sırasıyla. Kalın noktalar dönüm noktalarıdır; bağlantılara tıklayarak ilgili makaleye geç.</p></div>
+                <div class="chips" style="margin-bottom:14px"><a class="chip${t ? "" : " on"}" href="#/kronoloji">Tümü</a>${W.topics().map((x) => `<a class="chip${t === x ? " on" : ""}" href="#/kronoloji/${x.id}">${esc(x.title)}</a>`).join("")}</div>
                 <div class="chips year-chips">${years.map((y) => `<button class="chip" type="button" data-jump="y${y.y}">${y.y}</button>`).join("")}</div>
                 ${years.map((y) => `<h2 class="year" id="y${y.y}">${y.y}</h2><div class="tl">${y.items.map(eventRow).join("")}</div>`).join("") || `<div class="card empty">Kayıt yok.</div>`}`,
         };
